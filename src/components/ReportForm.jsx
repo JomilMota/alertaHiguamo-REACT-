@@ -1,0 +1,208 @@
+
+import { useState } from 'react';
+
+function ReportForm({ onRegistrar, loading }) {
+    const [formulario, setFormulario] = useState({
+        titulo: '',
+        descripcion: '',
+        tipo: '',
+        provincia: '',
+        municipio: '',
+        comunidad: '',
+        prioridad: 'media',
+        afectadosEstimados: 0
+    });
+
+    function manejarCambio(e) {
+        const { name, value } = e.target;
+
+        setFormulario((anterior) => ({
+            ...anterior,
+            [name]: value
+        }));
+    }
+
+    async function manejarEnvio(e) {
+        e.preventDefault();
+
+        const registrado = await onRegistrar({
+            ...formulario,
+            afectadosEstimados: Number(formulario.afectadosEstimados)
+        });
+
+        if (registrado) {
+            setFormulario({
+                titulo: '',
+                descripcion: '',
+                tipo: '',
+                provincia: '',
+                municipio: '',
+                comunidad: '',
+                prioridad: 'media',
+                afectadosEstimados: 0
+            });
+        }
+    }
+
+    return (
+        <section className="card card-alerta">
+            <h2>Formulario de Reporte de Emergencia</h2>
+
+            <p>
+                Completa los datos para alertar a los equipos de socorro
+                de la Región Higuamo.
+            </p>
+
+            <form
+                className="formulario-emergencia"
+                onSubmit={manejarEnvio}
+            >
+                <div className="form-grupo">
+                    <label htmlFor="titulo">Título de la emergencia *</label>
+
+                    <input
+                        id="titulo"
+                        name="titulo"
+                        value={formulario.titulo}
+                        onChange={manejarCambio}
+                        minLength="5"
+                        required
+                        placeholder="Ej: Inundación en calle principal"
+                    />
+                </div>
+
+                <div className="form-row">
+                    <div className="form-grupo">
+                        <label htmlFor="tipo">Tipo de emergencia *</label>
+
+                        <select
+                            id="tipo"
+                            name="tipo"
+                            value={formulario.tipo}
+                            onChange={manejarCambio}
+                            required
+                        >
+                            <option value="">Seleccionar tipo</option>
+                            <option value="inundacion">Inundación</option>
+                            <option value="deslizamiento">Deslizamiento</option>
+                            <option value="carretera_bloqueada">
+                                Carretera bloqueada
+                            </option>
+                            <option value="comunidad_aislada">
+                                Comunidad aislada
+                            </option>
+                            <option value="necesidad_suministros">
+                                Necesidad de suministros
+                            </option>
+                            <option value="colapso_estructura">
+                                Colapso de estructura
+                            </option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div className="form-grupo">
+                        <label htmlFor="provincia">Provincia *</label>
+
+                        <select
+                            id="provincia"
+                            name="provincia"
+                            value={formulario.provincia}
+                            onChange={manejarCambio}
+                            required
+                        >
+                            <option value="">Seleccionar provincia</option>
+                            <option value="San Pedro de Macorís">
+                                San Pedro de Macorís
+                            </option>
+                            <option value="Hato Mayor">Hato Mayor</option>
+                            <option value="Monte Plata">Monte Plata</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div className="form-row">
+                    <div className="form-grupo">
+                        <label htmlFor="municipio">Municipio *</label>
+
+                        <input
+                            id="municipio"
+                            name="municipio"
+                            value={formulario.municipio}
+                            onChange={manejarCambio}
+                            required
+                        />
+                    </div>
+
+                    <div className="form-grupo">
+                        <label htmlFor="comunidad">
+                            Comunidad, sector o calle *
+                        </label>
+
+                        <input
+                            id="comunidad"
+                            name="comunidad"
+                            value={formulario.comunidad}
+                            onChange={manejarCambio}
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div className="form-row">
+                    <div className="form-grupo">
+                        <label htmlFor="prioridad">Gravedad</label>
+
+                        <select
+                            id="prioridad"
+                            name="prioridad"
+                            value={formulario.prioridad}
+                            onChange={manejarCambio}
+                        >
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                    </div>
+
+                    <div className="form-grupo">
+                        <label htmlFor="afectadosEstimados">
+                            Personas afectadas
+                        </label>
+
+                        <input
+                            id="afectadosEstimados"
+                            name="afectadosEstimados"
+                            type="number"
+                            min="0"
+                            value={formulario.afectadosEstimados}
+                            onChange={manejarCambio}
+                        />
+                    </div>
+                </div>
+
+                <div className="form-grupo">
+                    <label htmlFor="descripcion">Descripción</label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="4"
+                        value={formulario.descripcion}
+                        onChange={manejarCambio}
+                    />
+                </div>
+
+                <button
+                    type="submit"
+                    className="btn btn-emergencia btn-grande"
+                    disabled={loading}
+                >
+                    {loading ? 'Registrando...' : 'Registrar emergencia'}
+                </button>
+            </form>
+        </section>
+    );
+}
+
+export default ReportForm;

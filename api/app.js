@@ -11,11 +11,29 @@ const cors = require('cors');
 // Modulo nativo de Node.js para resolucion de rutas de archivos en el sistema operativo
 const path = require('path');
 
+const fs = require('fs');
+
 // Enrutadores modulares de cada recurso de la API
 const incidenciasRoutes = require('./routes/incidencias.routes');
 const refugiosRoutes = require('./routes/refugios.routes');
 const recursosRoutes = require('./routes/recursos.routes');
 const estadisticasRoutes = require('./routes/estadisticas.routes');
+
+const rutaFrontend = path.join(__dirname, '..', 'dist');
+
+if (fs.existsSync(rutaFrontend)) {
+    app.use(express.static(rutaFrontend));
+
+    // React controla las rutas que no pertenecen a /api
+    app.get(/^\/(?!api).*/, (req, res, next) => {
+        res.sendFile(
+            path.join(rutaFrontend, 'index.html'),
+            (error) => {
+                if (error) next(error);
+            }
+        );
+    });
+}
 
 // Middlewares centralizados para el manejo de rutas no encontradas y errores de servidor
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
@@ -31,9 +49,6 @@ app.use(express.json());
 
 // Middleware: Parsea datos codificados en URL provenientes de formularios tradicionales
 app.use(express.urlencoded({ extended: true }));
-
-// Middleware: Sirve los archivos estaticos de la interfaz web (HTML, CSS, JS, imagenes) desde la carpeta interfaz/
-app.use(express.static(path.join(__dirname, '..', 'interfaz')));
 
 // Endpoint GET /api/health: Permite verificar la operatividad y estado general de la API
 app.get('/api/health', (req, res) => {
