@@ -131,6 +131,7 @@ function ReportForm({ onRegistrar, loading }) {
                             value={formulario.municipio}
                             onChange={manejarCambio}
                             required
+                            placeholder="Ej: Consuelo, Sabana de la Mar, Bayaguana..."
                         />
                     </div>
 
@@ -145,6 +146,7 @@ function ReportForm({ onRegistrar, loading }) {
                             value={formulario.comunidad}
                             onChange={manejarCambio}
                             required
+                            placeholder="Ej: Barrio Blanco, Sector El Puerto, Km 15"
                         />
                     </div>
                 </div>
@@ -159,9 +161,9 @@ function ReportForm({ onRegistrar, loading }) {
                             value={formulario.prioridad}
                             onChange={manejarCambio}
                         >
-                            <option value="alta">Alta</option>
-                            <option value="media">Media</option>
-                            <option value="baja">Baja</option>
+                            <option value="alta">Alta (Vidas en peligro inmediato o personas incomunicadas)</option>
+                            <option value="media">Media (Viviendas o caminos anegados sin peligro vital inminente)</option>
+                            <option value="baja">Baja (Riesgo menor o daño preventivo)</option>
                         </select>
                     </div>
 
@@ -190,6 +192,7 @@ function ReportForm({ onRegistrar, loading }) {
                         rows="4"
                         value={formulario.descripcion}
                         onChange={manejarCambio}
+                        placeholder="Describe los accesos bloqueados, familias afectadas, presencia de niños o ancianos que requieran rescate..."
                     />
                 </div>
 

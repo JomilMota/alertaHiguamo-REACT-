@@ -284,6 +284,38 @@ h3 {
     margin-bottom: 8px;
 }
 
+
+/* Acciones principales del inicio */
+
+.acciones-inicio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.accion-inicio {
+    padding: 22px;
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+    background: var(--blanco);
+}
+
+.accion-inicio h3 {
+    margin-bottom: 12px;
+}
+
+.accion-inicio p {
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .acciones-inicio {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ==========================================================================
    ACCIONES PRINCIPALES Y FORMULARIO DE BÚSQUEDA
    ========================================================================== */
@@ -1413,5 +1445,232 @@ button:disabled {
 
     .tarjeta-incidencia {
         padding: 14px;
+    }
+}
+
+.mapa-regional {
+    width: 100%;
+    height: 520px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--gris-borde);
+    z-index: 1;
+}
+
+.mapa-controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.mapa-controles button,
+.mapa-controles select {
+    padding: 9px 12px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    cursor: pointer;
+    background: white;
+}
+
+.mapa-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 15px;
+    font-size: 0.85rem;
+}
+
+.mapa-popup p {
+    margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+    .mapa-regional {
+        height: 400px;
+    }
+
+    .mapa-controles button {
+        flex: 1 1 40%;
+    }
+}
+
+/* Administración de recursos y refugios */
+
+.gestion-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.mensaje-operacion {
+    padding: 12px;
+    margin: 16px 0;
+    background: var(--gris-suave);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+}
+
+.tarjeta-recurso,
+.tarjeta-refugio {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 20px;
+    box-shadow: var(--sombra-sm);
+    min-width: 0;
+}
+
+.recurso-header,
+.refugio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.recurso-metricas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.metrica-col {
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--gris-suave);
+    text-align: center;
+}
+
+.col-label,
+.col-val {
+    display: block;
+}
+
+.col-label {
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+}
+
+.col-val {
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.disponible .col-val {
+    color: var(--verde-rescate);
+}
+
+.entregado .col-val {
+    color: var(--azul-marino);
+}
+
+.recurso-despacho-box,
+.refugio-actualizar-bloque {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    margin: 16px 0;
+    background: var(--gris-suave);
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+}
+
+.recurso-despacho-box input,
+.recurso-despacho-box select,
+.refugio-actualizar-bloque input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+}
+
+.btn-peligro {
+    background: var(--rojo-emergencia);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.refugio-ocupacion-actual {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 8px;
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--gris-borde);
+    margin: 10px 0;
+}
+
+.barra-relleno {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.3s ease;
+}
+
+.refugio-acciones-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.historial-refugio {
+    padding-left: 24px;
+}
+
+.historial-refugio li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+.tabla-despachos-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-despachos {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-despachos th,
+.tabla-despachos td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+@media (max-width: 600px) {
+    .gestion-titulo {
+        align-items: stretch;
+    }
+
+    .gestion-titulo button {
+        width: 100%;
+    }
+
+    .recurso-metricas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .refugio-acciones-footer button {
+        flex: 1 1 100%;
     }
 }

@@ -7,6 +7,9 @@ import IncidentsList from './components/IncidentsList';
 import ReportForm from './components/ReportForm';
 import SearchIncident from './components/SearchIncident';
 import DataState from './components/DataState';
+import MapRegional from './components/MapRegional';
+import ResourceManagement from './components/ResourceManagement';
+import RefugeManagement from './components/RefugeManagement';
 
 import { api } from './services/api';
 
@@ -56,6 +59,16 @@ function App() {
             setError(err.message);
         } finally {
             setLoading(false);
+        }
+    }
+
+        // Actualizar las estadísticas desde la API
+    async function cargarEstadisticas() {
+        try {
+            const respuesta = await api.obtenerEstadisticas();
+            setEstadisticas(respuesta.metricas);
+        } catch (err) {
+            setError(err.message);
         }
     }
 
@@ -131,19 +144,28 @@ function App() {
         }
     }
 
+
     function renderizarSeccion() {
         switch (seccionActiva) {
 
+            // ==========================================
+            // INICIO
+            // ==========================================
             case 'inicio':
-            case 'registro':
                 return (
                     <>
                         <section className="seccion-intro">
                             <h2>Panel de Gestión de Emergencias</h2>
 
                             <p>
-                                Monitoreo y coordinación de incidencias
-                                en la Región Higuamo.
+                                Sistema Centralizado de Alerta y Coordinación
+                                de Emergencias de la Región Higuamo.
+                            </p>
+
+                            <p>
+                                Monitoreo de incidencias, coordinación de
+                                brigadas y administración de recursos
+                                humanitarios.
                             </p>
                         </section>
 
@@ -153,40 +175,87 @@ function App() {
                             empty={!estadisticas}
                         >
                             <section className="metricas-grid">
+
                                 <StatCard
                                     titulo="Total de incidencias"
-                                    valor={estadisticas?.incidencias.total}
+                                    valor={estadisticas?.incidencias?.total ?? 0}
                                 />
 
                                 <StatCard
                                     titulo="Emergencias activas"
-                                    valor={estadisticas?.incidencias.activas}
+                                    valor={estadisticas?.incidencias?.activas ?? 0}
                                 />
 
                                 <StatCard
                                     titulo="Refugios disponibles"
-                                    valor={estadisticas?.refugios.espaciosDisponibles}
+                                    valor={estadisticas?.refugios?.espaciosDisponibles ?? 0}
                                     descripcion="Espacios libres"
                                 />
 
                                 <StatCard
                                     titulo="Recursos disponibles"
-                                    valor={estadisticas?.recursos.totalUnidadesDisponibles}
+                                    valor={estadisticas?.recursos?.totalUnidadesDisponibles ?? 0}
                                     descripcion="Unidades en inventario"
                                 />
+
                             </section>
                         </DataState>
 
                         <section className="card">
-                            <h2>Incidencias activas</h2>
+                            <h2>Acciones principales</h2>
+
+                            <div className="acciones-inicio">
+
+                                <article className="accion-inicio">
+                                    <h3>Reportar una emergencia</h3>
+
+                                    <p>
+                                        Registra inundaciones, derrumbes,
+                                        personas atrapadas y otras situaciones
+                                        de emergencia.
+                                    </p>
+
+                                    <button
+                                        className="btn btn-primario"
+                                        onClick={() => setSeccionActiva('reportar')}
+                                    >
+                                        Registrar emergencia
+                                    </button>
+                                </article>
+
+                                <article className="accion-inicio">
+                                    <h3>Consultar un reporte</h3>
+
+                                    <p>
+                                        Consulta el estado de una emergencia
+                                        utilizando su código de seguimiento.
+                                    </p>
+
+                                    <button
+                                        className="btn btn-primario"
+                                        onClick={() => setSeccionActiva('consultar')}
+                                    >
+                                        Consultar reporte
+                                    </button>
+                                </article>
+
+                            </div>
+                        </section>
+
+                        <section className="card">
+                            <h2>Incidencias activas en la Región Higuamo</h2>
 
                             <DataState
                                 loading={loading}
                                 error={error}
-                                empty={incidencias.length === 0}
+                                empty={incidencias.filter(
+                                    incidencia => incidencia.estado !== 'cerrada'
+                                ).length === 0}
                             >
                                 <IncidentsList
-                                    incidencias={incidencias}
+                                    incidencias={incidencias.filter(
+                                        incidencia => incidencia.estado !== 'cerrada'
+                                    )}
                                     onCambiarEstado={cambiarEstado}
                                 />
                             </DataState>
@@ -194,6 +263,35 @@ function App() {
                     </>
                 );
 
+            // ==========================================
+            // REGISTRO GENERAL
+            // ==========================================
+            case 'registro':
+                return (
+                    <section className="card">
+                        <h2>Registro General de Incidencias</h2>
+
+                        <p>
+                            Historial de las emergencias registradas
+                            en la Región Higuamo.
+                        </p>
+
+                        <DataState
+                            loading={loading}
+                            error={error}
+                            empty={incidencias.length === 0}
+                        >
+                            <IncidentsList
+                                incidencias={incidencias}
+                                onCambiarEstado={cambiarEstado}
+                            />
+                        </DataState>
+                    </section>
+                );
+
+            // ==========================================
+            // REPORTAR EMERGENCIA
+            // ==========================================
             case 'reportar':
                 return (
                     <>
@@ -210,6 +308,9 @@ function App() {
                     </>
                 );
 
+            // ==========================================
+            // CONSULTAR EMERGENCIA
+            // ==========================================
             case 'consultar':
                 return (
                     <SearchIncident
@@ -220,98 +321,57 @@ function App() {
                     />
                 );
 
-            case 'refugios':
+            // ==========================================
+            // MAPA REGIONAL
+            // ==========================================
+            case 'mapa':
                 return (
-                    <section className="card">
-                        <h2>Refugios de la Región Higuamo</h2>
-
-                        <DataState
-                            loading={loading}
-                            error={error}
-                            empty={refugios.length === 0}
-                        >
-                            <div className="lista-refugios-grid">
-                                {refugios.map((refugio) => (
-                                    <article
-                                        key={refugio.id}
-                                        className="tarjeta-refugio"
-                                    >
-                                        <h3>{refugio.nombre}</h3>
-
-                                        <p>{refugio.provincia}</p>
-                                        <p>{refugio.municipio}</p>
-                                        <p>{refugio.direccion}</p>
-
-                                        <p>
-                                            <strong>Capacidad:</strong>{' '}
-                                            {refugio.capacidadTotal}
-                                        </p>
-
-                                        <p>
-                                            <strong>Disponibles:</strong>{' '}
-                                            {refugio.espaciosDisponibles}
-                                        </p>
-
-                                        <span className={`badge badge-${refugio.estado}`}>
-                                            {refugio.estado}
-                                        </span>
-                                    </article>
-                                ))}
-                            </div>
-                        </DataState>
-                    </section>
+                    <MapRegional
+                        incidencias={incidencias}
+                        refugios={refugios}
+                    />
                 );
 
+            // ==========================================
+            // ADMINISTRACIÓN DE REFUGIOS
+            // ==========================================
+            case 'refugios':
+                return (
+                    <RefugeManagement
+                        onActualizarEstadisticas={cargarEstadisticas}
+                    />
+                );
+
+            // ==========================================
+            // ADMINISTRACIÓN DE RECURSOS
+            // ==========================================
             case 'recursos':
                 return (
-                    <section className="card">
-                        <h2>Inventario de recursos</h2>
-
-                        <DataState
-                            loading={loading}
-                            error={error}
-                            empty={recursos.length === 0}
-                        >
-                            <div className="lista-tarjetas-grid">
-                                {recursos.map((recurso) => (
-                                    <article
-                                        className="tarjeta-incidencia"
-                                        key={recurso.id}
-                                    >
-                                        <h3>{recurso.nombre}</h3>
-
-                                        <p>
-                                            <strong>Categoría:</strong>{' '}
-                                            {recurso.categoria}
-                                        </p>
-
-                                        <p>
-                                            <strong>Provincia:</strong>{' '}
-                                            {recurso.provincia}
-                                        </p>
-
-                                        <p>
-                                            <strong>Disponible:</strong>{' '}
-                                            {recurso.cantidadDisponible}{' '}
-                                            {recurso.unidad}
-                                        </p>
-
-                                        <p>
-                                            <strong>Entregado:</strong>{' '}
-                                            {recurso.cantidadEntregada}{' '}
-                                            {recurso.unidad}
-                                        </p>
-                                    </article>
-                                ))}
-                            </div>
-                        </DataState>
-                    </section>
+                    <ResourceManagement
+                        onActualizarEstadisticas={cargarEstadisticas}
+                    />
                 );
 
             default:
-                return <p>Sección no encontrada.</p>;
+                return (
+                    <section className="card">
+                        <h2>Sección no encontrada</h2>
+
+                        <p>
+                            La sección solicitada no existe.
+                        </p>
+
+                        <button
+                            className="btn btn-primario"
+                            onClick={() => setSeccionActiva('inicio')}
+                        >
+                            Volver al inicio
+                        </button>
+                    </section>
+                );
         }
     }
+
 
     return (
         <>

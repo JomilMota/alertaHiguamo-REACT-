@@ -5,6 +5,7 @@ function Header({ seccionActiva, cambiarSeccion }) {
         { id: 'reportar', texto: 'Reportar emergencia' },
         { id: 'consultar', texto: 'Consultar estado' },
         { id: 'registro', texto: 'Registro' },
+        { id: 'mapa', texto: 'Mapa Regional' },
         { id: 'refugios', texto: 'Refugios' },
         { id: 'recursos', texto: 'Recursos' }
     ];

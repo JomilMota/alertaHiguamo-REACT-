@@ -5,18 +5,18 @@ async function request(endpoint, options = {}) {
     const response = await fetch(`${API_URL}${endpoint}`, {
         ...options,
         headers: {
-            'Content-Type': 'application/json',
+            ...(options.body ? { 'Content-Type': 'application/json' } : {}),
             ...options.headers
         }
     });
 
     const result = await response.json();
 
-    if (!response.ok) {
+    if (!response.ok || result.success === false) {
         throw new Error(
             result.errores?.join(' ') ||
             result.mensaje ||
-            'Ocurrió un error al comunicarse con el servidor.'
+            'Error al comunicarse con el servidor.'
         );
     }
 
@@ -24,11 +24,12 @@ async function request(endpoint, options = {}) {
 }
 
 export const api = {
-    obtenerIncidencias: () =>
-        request('/incidencias?soloActivas=true'),
+    // INCIDENCIAS
+    obtenerIncidencias: (filtros = '') =>
+        request(`/incidencias${filtros ? `?${filtros}` : ''}`),
 
-    obtenerTodasLasIncidencias: () =>
-        request('/incidencias'),
+    obtenerIncidenciasActivas: () =>
+        request('/incidencias?soloActivas=true'),
 
     obtenerIncidencia: (id) =>
         request(`/incidencias/${encodeURIComponent(id)}`),
@@ -39,18 +40,84 @@ export const api = {
             body: JSON.stringify(datos)
         }),
 
-    actualizarEstado: (id, estado) =>
-        request(`/incidencias/${encodeURIComponent(id)}/estado`, {
-            method: 'PATCH',
-            body: JSON.stringify({ estado })
+    actualizarIncidencia: (id, datos) =>
+        request(`/incidencias/${encodeURIComponent(id)}`, {
+            method: 'PUT',
+            body: JSON.stringify(datos)
         }),
 
+    actualizarEstado: (id, estado, usuario = 'Coordinador Regional') =>
+        request(`/incidencias/${encodeURIComponent(id)}/estado`, {
+            method: 'PATCH',
+            body: JSON.stringify({ estado, usuario })
+        }),
+
+    eliminarIncidencia: (id) =>
+        request(`/incidencias/${encodeURIComponent(id)}`, {
+            method: 'DELETE'
+        }),
+
+    // REFUGIOS
+    obtenerRefugios: (filtros = '') =>
+        request(`/refugios${filtros ? `?${filtros}` : ''}`),
+
+    obtenerRefugio: (id) =>
+        request(`/refugios/${encodeURIComponent(id)}`),
+
+    crearRefugio: (datos) =>
+        request('/refugios', {
+            method: 'POST',
+            body: JSON.stringify(datos)
+        }),
+
+    actualizarRefugio: (id, datos) =>
+        request(`/refugios/${encodeURIComponent(id)}`, {
+            method: 'PUT',
+            body: JSON.stringify(datos)
+        }),
+
+    actualizarCapacidadRefugio: (id, variacion, usuario = 'Encargado de Refugio') =>
+        request(`/refugios/${encodeURIComponent(id)}/capacidad`, {
+            method: 'PATCH',
+            body: JSON.stringify({ variacion, usuario })
+        }),
+
+    eliminarRefugio: (id) =>
+        request(`/refugios/${encodeURIComponent(id)}`, {
+            method: 'DELETE'
+        }),
+
+    // RECURSOS
+    obtenerRecursos: (filtros = '') =>
+        request(`/recursos${filtros ? `?${filtros}` : ''}`),
+
+    obtenerRecurso: (id) =>
+        request(`/recursos/${encodeURIComponent(id)}`),
+
+    crearRecurso: (datos) =>
+        request('/recursos', {
+            method: 'POST',
+            body: JSON.stringify(datos)
+        }),
+
+    actualizarRecurso: (id, datos) =>
+        request(`/recursos/${encodeURIComponent(id)}`, {
+            method: 'PUT',
+            body: JSON.stringify(datos)
+        }),
+
+    despacharRecurso: (id, datos) =>
+        request(`/recursos/${encodeURIComponent(id)}/entrega`, {
+            method: 'PATCH',
+            body: JSON.stringify(datos)
+        }),
+
+    eliminarRecurso: (id) =>
+        request(`/recursos/${encodeURIComponent(id)}`, {
+            method: 'DELETE'
+        }),
+
+    // ESTADÍSTICAS
     obtenerEstadisticas: () =>
-        request('/estadisticas'),
-
-    obtenerRefugios: () =>
-        request('/refugios'),
-
-    obtenerRecursos: () =>
-        request('/recursos')
+        request('/estadisticas')
 };

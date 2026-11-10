@@ -1,30 +1,52 @@
-// ==========================================================================
-// CONFIGURACION DE LA APLICACION EXPRESS — ALERTA HIGUAMO
-// Este archivo configura los middlewares, rutas y manejadores de error de la API
-// Ubicado en la carpeta api/
-// ==========================================================================
 
-// Importa el framework Express para el servidor web
 const express = require('express');
-// Importa CORS para permitir peticiones entre diferentes origenes o dominios
 const cors = require('cors');
-// Modulo nativo de Node.js para resolucion de rutas de archivos en el sistema operativo
 const path = require('path');
-
 const fs = require('fs');
 
-// Enrutadores modulares de cada recurso de la API
+const app = express();
+
+// Controladores de rutas
 const incidenciasRoutes = require('./routes/incidencias.routes');
 const refugiosRoutes = require('./routes/refugios.routes');
 const recursosRoutes = require('./routes/recursos.routes');
 const estadisticasRoutes = require('./routes/estadisticas.routes');
 
+// Middlewares de errores
+const {
+    notFoundHandler,
+    errorHandler
+} = require('./middlewares/errorHandler');
+
+// Middlewares generales
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Comprobación de disponibilidad de la API
+app.get('/api/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        mensaje: 'API Alerta Higuamo operativa',
+        region: 'Higuamo',
+        version: '2.0.0',
+        timestamp: new Date().toISOString()
+    });
+});
+
+// Rutas REST: se conservan sin modificar
+app.use('/api/incidencias', incidenciasRoutes);
+app.use('/api/refugios', refugiosRoutes);
+app.use('/api/recursos', recursosRoutes);
+app.use('/api/estadisticas', estadisticasRoutes);
+
+// Frontend compilado por Vite
 const rutaFrontend = path.join(__dirname, '..', 'dist');
 
 if (fs.existsSync(rutaFrontend)) {
     app.use(express.static(rutaFrontend));
 
-    // React controla las rutas que no pertenecen a /api
+    // React controla las rutas que no pertenecen a la API
     app.get(/^\/(?!api).*/, (req, res, next) => {
         res.sendFile(
             path.join(rutaFrontend, 'index.html'),
@@ -35,43 +57,10 @@ if (fs.existsSync(rutaFrontend)) {
     });
 }
 
-// Middlewares centralizados para el manejo de rutas no encontradas y errores de servidor
-const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
-
-// Inicializa la instancia principal de Express
-const app = express();
-
-// Middleware: Habilita el intercambio de recursos de origen cruzado (CORS)
-app.use(cors());
-
-// Middleware: Parsea automaticamente los cuerpos de peticion entrantes en formato JSON
-app.use(express.json());
-
-// Middleware: Parsea datos codificados en URL provenientes de formularios tradicionales
-app.use(express.urlencoded({ extended: true }));
-
-// Endpoint GET /api/health: Permite verificar la operatividad y estado general de la API
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
-    success: true,
-    mensaje: 'API Alerta Higuamo operativa',
-    region: 'Higuamo (San Pedro de Macoris, Hato Mayor, Monte Plata)',
-    version: '1.0.0',
-    timestamp: new Date().toISOString()
-  });
-});
-
-// Registro de las rutas de cada recurso bajo el prefijo /api
-app.use('/api/incidencias', incidenciasRoutes); // Endpoints de emergencias
-app.use('/api/refugios', refugiosRoutes);       // Endpoints de albergues
-app.use('/api/recursos', recursosRoutes);       // Endpoints de suministros e insumos
-app.use('/api/estadisticas', estadisticasRoutes); // Endpoints de metricas consolidadas
-
-// Middleware de captura: responde 404 Not Found a cualquier ruta no declarada
+// Rutas inexistentes
 app.use(notFoundHandler);
 
-// Middleware de captura: responde 500 Internal Server Error ante cualquier excepcion no controlada
+// Errores generales
 app.use(errorHandler);
 
-// Exporta la aplicacion configurada para ser utilizada por server.js o la suite de pruebas
 module.exports = app;
