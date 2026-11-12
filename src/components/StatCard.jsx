@@ -1,8 +1,8 @@
 
-function StatCard({ titulo, valor, descripcion }) {
+function StatCard({ titulo, valor, descripcion, name }) {
     return (
-        <article className="metrica-card">
-            <div className="metrica-valor">
+        <article className={name}>
+            <div className="metrica-num">
                 {valor ?? 0}
             </div>
 

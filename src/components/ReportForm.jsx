@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 function ReportForm({ onRegistrar, loading }) {
@@ -10,7 +9,11 @@ function ReportForm({ onRegistrar, loading }) {
         municipio: '',
         comunidad: '',
         prioridad: 'media',
-        afectadosEstimados: 0
+        afectadosEstimados: 0,
+        reportadoPor: {
+            nombre: '',
+            contacto: ''
+        }
     });
 
     function manejarCambio(e) {
@@ -39,7 +42,11 @@ function ReportForm({ onRegistrar, loading }) {
                 municipio: '',
                 comunidad: '',
                 prioridad: 'media',
-                afectadosEstimados: 0
+                afectadosEstimados: 0,
+                reportadoPor: {
+                    nombre: '',
+                    contacto: ''
+                }
             });
         }
     }
@@ -194,6 +201,36 @@ function ReportForm({ onRegistrar, loading }) {
                         onChange={manejarCambio}
                         placeholder="Describe los accesos bloqueados, familias afectadas, presencia de niños o ancianos que requieran rescate..."
                     />
+                </div>
+
+                <div className="form-row">
+                    <div className="form-grupo">
+                        <label htmlFor="contacto">Contacto*</label>
+
+                        <input
+                            id="contacto"
+                            name="contacto"
+                            value={formulario.reportadoPor.contacto}
+                            onChange={manejarCambio}
+                            required
+                            placeholder="Ej: 809-555-0423"
+                        />
+                    </div>
+
+                    <div className="form-grupo">
+                        <label htmlFor="nombre">
+                            Nombre *
+                        </label>
+
+                        <input
+                            id="nombre"
+                            name="nombre"
+                            value={formulario.reportadoPor.nombre}
+                            onChange={manejarCambio}
+                            required
+                            placeholder="Introduczca su nombre"
+                        />
+                    </div>
                 </div>
 
                 <button

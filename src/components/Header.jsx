@@ -1,9 +1,8 @@
-
 function Header({ seccionActiva, cambiarSeccion }) {
     const enlaces = [
         { id: 'inicio', texto: 'Inicio' },
-        { id: 'reportar', texto: 'Reportar emergencia' },
-        { id: 'consultar', texto: 'Consultar estado' },
+        { id: 'reportar', texto: 'Reportar Emergencia' },
+        { id: 'consultar', texto: 'Consultar Estado' },
         { id: 'registro', texto: 'Registro' },
         { id: 'mapa', texto: 'Mapa Regional' },
         { id: 'refugios', texto: 'Refugios' },
@@ -37,21 +36,25 @@ function Header({ seccionActiva, cambiarSeccion }) {
                 </a>
 
                 <nav className="menu" aria-label="Navegación principal">
-                    {enlaces.map((enlace) => (
-                        <button
-                            key={enlace.id}
-                            type="button"
-                            className={`nav-link ${
-                                seccionActiva === enlace.id ? 'active' : ''
-                            }`}
-                            aria-current={
-                                seccionActiva === enlace.id ? 'page' : undefined
-                            }
-                            onClick={() => cambiarSeccion(enlace.id)}
-                        >
-                            {enlace.texto}
-                        </button>
-                    ))}
+                    {enlaces.map((enlace) => {
+                        // Determinamos si es el botón de reporte para darle el estilo rojo especial
+                        const esReportar = enlace.id === 'reportar';
+                        const isActive = seccionActiva === enlace.id;
+
+                        return (
+                            <button
+                                key={enlace.id}
+                                type="button"
+                                className={`nav-link ${
+                                    isActive ? 'active' : ''
+                                } ${esReportar ? 'btn-nav-alerta' : ''}`}
+                                aria-current={isActive ? 'page' : undefined}
+                                onClick={() => cambiarSeccion(enlace.id)}
+                            >
+                                {enlace.texto}
+                            </button>
+                        );
+                    })}
                 </nav>
 
             </div>

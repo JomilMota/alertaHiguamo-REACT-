@@ -30,7 +30,7 @@ function SearchIncident({ onBuscar, loading, resultado, error }) {
                     id="codigo-incidencia"
                     value={codigo}
                     onChange={(e) => setCodigo(e.target.value)}
-                    placeholder="INC-001"
+                    placeholder="Ej: INC-001"
                     required
                 />
 
@@ -50,19 +50,73 @@ function SearchIncident({ onBuscar, loading, resultado, error }) {
             )}
 
             {resultado && (
-                <article className="tarjeta-incidencia">
-                    <h3>{resultado.titulo}</h3>
+                <div className="reporte-detalle-box">
+                    {/* Header con título y badge de estado */}
+                    <div className="reporte-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                        <h3 style={{ margin: 0, color: 'var(--azul-marino)' }}>{resultado.titulo}</h3>
+                        <span className={`badge badge-${resultado.estado}`}>
+                            ESTADO: {resultado.estado ? resultado.estado.replace('_', ' ').toUpperCase() : ''}
+                        </span>
+                    </div>
 
-                    <p><strong>Código:</strong> {resultado.id}</p>
-                    <p><strong>Estado:</strong> {resultado.estado}</p>
-                    <p><strong>Provincia:</strong> {resultado.provincia}</p>
-                    <p><strong>Municipio:</strong> {resultado.municipio}</p>
-                    <p><strong>Comunidad:</strong> {resultado.comunidad}</p>
-                    <p>
+                    {/* Datos principales */}
+                    <p style={{ marginBottom: '6px' }}>
+                        <strong>Código de Caso:</strong> <span className="id-destacado">{resultado.id}</span>
+                    </p>
+                    <p style={{ marginBottom: '6px' }}>
+                        <strong>Ubicación:</strong> {resultado.comunidad}, {resultado.municipio}, {resultado.provincia}
+                    </p>
+                    
+                    {resultado.tipo && (
+                        <p style={{ marginBottom: '6px' }}>
+                            <strong>Tipo de Situación:</strong> {resultado.tipo.replace('_', ' ')}
+                        </p>
+                    )}
+
+                    {resultado.prioridad && (
+                        <p style={{ marginBottom: '6px' }}>
+                            <strong>Prioridad Asignada:</strong> <span className={`badge badge-${resultado.prioridad}`}>{resultado.prioridad.toUpperCase()}</span>
+                        </p>
+                    )}
+
+                    {resultado.fechaReporte && (
+                        <p style={{ marginBottom: '6px' }}>
+                            <strong>Fecha de Registro:</strong> {new Date(resultado.fechaReporte).toLocaleString()}
+                        </p>
+                    )}
+
+                    <p style={{ marginBottom: '12px' }}>
                         <strong>Descripción:</strong>{' '}
                         {resultado.descripcion || 'Sin descripción.'}
                     </p>
-                </article>
+
+                    {/* Lista de insumos enviados a esta emergencia en particular */}
+                    {resultado.suministrosRecibidos && resultado.suministrosRecibidos.length > 0 && (
+                        <div className="modal-suministro-item" style={{ margin: '14px 0' }}>
+                            <strong>Suministros humanitarios despachados hacia esta incidencia:</strong>
+                            <ul style={{ marginTop: '4px', paddingLeft: '20px' }}>
+                                {resultado.suministrosRecibidos.map((s, index) => (
+                                    <li key={index}>
+                                        {s.cantidad} {s.unidad} de <strong>{s.nombre}</strong> ({new Date(s.fecha).toLocaleTimeString()})
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    {/* Bitácora cronológica de acciones registradas por los equipos de rescate */}
+                    <h4 style={{ fontSize: '0.95rem', color: 'var(--azul-marino)', marginTop: '16px', marginBottom: '8px' }}>
+                        Bitácora de Seguimiento de las Brigadas:
+                    </h4>
+                    <ul className="linea-tiempo">
+                        {(resultado.historial || []).map((h, index) => (
+                            <li key={index}>
+                                <strong>{new Date(h.fecha).toLocaleTimeString()}:</strong> {h.accion}{' '}
+                                <em style={{ color: '#64748B' }}>({h.usuario || 'Sistema'})</em>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             )}
         </section>
     );

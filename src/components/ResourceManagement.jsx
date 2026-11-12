@@ -596,7 +596,7 @@ function ResourceManagement({ onActualizarEstadisticas }) {
                 error=""
                 empty={recursos.length === 0}
             >
-                <div className="lista-tarjetas-grid">
+                <div className="lista-recursos-grid">
                     {recursos.map(recurso => {
                         const despacho = despachos[recurso.id] || {};
 
@@ -667,6 +667,7 @@ function ResourceManagement({ onActualizarEstadisticas }) {
                                         max={recurso.cantidadDisponible}
                                         step="1"
                                         value={despacho.cantidad || ''}
+                                        placeholder={`Cantidad a enviar (${recurso.unidad})`}
                                         onChange={e =>
                                             cambiarDespacho(
                                                 recurso.id,

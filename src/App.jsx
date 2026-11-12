@@ -154,19 +154,10 @@ function App() {
             case 'inicio':
                 return (
                     <>
-                        <section className="seccion-intro">
-                            <h2>Panel de Gestión de Emergencias</h2>
-
-                            <p>
-                                Sistema Centralizado de Alerta y Coordinación
-                                de Emergencias de la Región Higuamo.
-                            </p>
-
-                            <p>
-                                Monitoreo de incidencias, coordinación de
-                                brigadas y administración de recursos
-                                humanitarios.
-                            </p>
+                        <section className="hero-institucional">
+                            <span class="hero-tag">Centro de Operaciones y Respuesta Inmediata</span>
+                            <h2>Sistema Centralizado de Alerta y Coordinación de Emergencias</h2>
+                            <p>Plataforma para el registro oportuno de incidencias, priorización de casos críticos, asignación de brigadas de rescate y monitoreo de albergues e insumos en las provincias de San Pedro de Macorís, Hato Mayor y Monte Plata.</p>
                         </section>
 
                         <DataState
@@ -174,28 +165,31 @@ function App() {
                             error={error}
                             empty={!estadisticas}
                         >
-                            <section className="metricas-grid">
+                            <section className="metricas-resumen-banner">
 
                                 <StatCard
                                     titulo="Total de incidencias"
                                     valor={estadisticas?.incidencias?.total ?? 0}
+                                    name="metrica-box"
                                 />
 
                                 <StatCard
                                     titulo="Emergencias activas"
                                     valor={estadisticas?.incidencias?.activas ?? 0}
+                                    name="metrica-box metrica-alerta"
                                 />
 
                                 <StatCard
                                     titulo="Refugios disponibles"
                                     valor={estadisticas?.refugios?.espaciosDisponibles ?? 0}
+                                    name="metrica-box metrica-rescate"
                                     descripcion="Espacios libres"
                                 />
 
                                 <StatCard
-                                    titulo="Recursos disponibles"
-                                    valor={estadisticas?.recursos?.totalUnidadesDisponibles ?? 0}
-                                    descripcion="Unidades en inventario"
+                                    titulo="Personas Afectadas"
+                                    valor={estadisticas?.incidencias?.totalAfectadosEstimados ?? 0}
+                                    name="metrica-box metrica-prevencion"
                                 />
 
                             </section>
@@ -204,9 +198,9 @@ function App() {
                         <section className="card">
                             <h2>Acciones principales</h2>
 
-                            <div className="acciones-inicio">
+                            <div className="acciones-principales-grid">
 
-                                <article className="accion-inicio">
+                                <article className="accion-card accion-reporte">
                                     <h3>Reportar una emergencia</h3>
 
                                     <p>
@@ -216,14 +210,14 @@ function App() {
                                     </p>
 
                                     <button
-                                        className="btn btn-primario"
+                                        className="btn btn-emergencia"
                                         onClick={() => setSeccionActiva('reportar')}
                                     >
                                         Registrar emergencia
                                     </button>
                                 </article>
 
-                                <article className="accion-inicio">
+                                <article className="accion-card accion-consulta">
                                     <h3>Consultar un reporte</h3>
 
                                     <p>
