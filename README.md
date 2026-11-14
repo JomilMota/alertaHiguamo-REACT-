@@ -11,7 +11,7 @@
 > **Region Asignada:** Region Higuamo (Provincias: **San Pedro de Macoris**, **Hato Mayor** y **Monte Plata**)  
 > **Stack Tecnologico:** React 19, Vite 8, JavaScript (ES6+), CSS3 Modular, Leaflet, Node.js, Express, JSON Asincrono  
 > **Repositorio Oficial en GitHub:** [https://github.com/JomilMota/alertaHiguamo-REACT-.git](https://github.com/JomilMota/alertaHiguamo-REACT-.git)  
-> **Despliegue Web en GitHub Pages:** [https://jomilmota.github.io/alertaHiguamo-REACT-/](https://jomilmota.github.io/alertaHiguamo-REACT-/)  
+
 
 ---
 
@@ -105,71 +105,11 @@ Componente de soporte que evalua las condiciones `loading`, `error` y `empty`, m
 
 ---
 
-## 5. Instrucciones de Instalacion y Ejecucion Local
-
-### Prerrequisitos
-- **Node.js** (v18.0.0 o superior).
-- **npm** (incluido con Node.js).
-
-### Pasos para iniciar en modo desarrollo (React con Vite + API):
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/JomilMota/alertaHiguamo-REACT-.git
-   cd alertaHiguamo-REACT-
-   ```
-2. Instalar dependencias:
-   ```bash
-   npm install
-   ```
-3. Iniciar el servidor backend de la API:
-   ```bash
-   npm start
-   ```
-   *(Queda escuchando en `http://localhost:3000`)*
-4. En una terminal paralela, iniciar el servidor de desarrollo de Vite:
-   ```bash
-   npm run dev
-   ```
-   *(Abre en `http://localhost:5173` con Hot Module Replacement y proxy hacia la API)*
-
-### Compilar para Produccion:
-```bash
-npm run build
-```
-Genera los archivos optimizados en la carpeta `dist/`. Al ejecutar `npm start`, Express servira automaticamente tanto la API REST como el frontend compilado en `http://localhost:3000`.
-
-### Ejecutar las Pruebas Automatizadas de la API:
-```bash
-npm test
-```
-Ejecuta la suite de 25 pruebas con 100% de exito.
 
 ---
 
-## 6. Opciones de Despliegue en la Nube
 
-### A. Despliegue en GitHub Pages (Frontend React)
-1. El repositorio incluye el flujo de trabajo automatizado en `.github/workflows/deploy.yml`.
-2. En GitHub, ve a **Settings** > **Pages** > **Build and deployment**.
-3. En **Source**, selecciona **"GitHub Actions"**.
-4. La pagina se publica automaticamente en la URL:
-   👉 **[https://jomilmota.github.io/alertaHiguamo-REACT-/](https://jomilmota.github.io/alertaHiguamo-REACT-/)**
-
-### B. Despliegue Fullstack en Render.com (React + API en Vivo)
-1. Entra a [render.com](https://render.com) e inicia sesion con GitHub.
-2. Pulsa en **"New"** > **"Web Service"** y conecta el repositorio `JomilMota/alertaHiguamo-REACT-`.
-3. Render detectara automaticamente el archivo `render.yaml`:
-   - **Build Command:** `npm install && npm run build`
-   - **Start Command:** `npm start`
-4. Pulsa **"Deploy"** y obtendras una URL pública con tanto el frontend en React como la API REST y su base de datos funcionando al 100%.
 
 ---
 
-## Creditos y Equipo
-- **Institucion:** Universidad Autonoma de Santo Domingo (UASD)
-- **Facultad:** Facultad de Ciencias — Escuela de Informatica
-- **Asignatura:** Desarrollo Web / Proyecto Integrador
-- **Desarrolladores:**
-  - **Jefrey Encarnacion Medina** — Matricula: **100687695**
-  - **Jomil Jose Mota** — Matricula: **100617004**
-- **Caso Asignado:** Region Higuamo (San Pedro de Macoris, Hato Mayor, Monte Plata)
+
